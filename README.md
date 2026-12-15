@@ -64,7 +64,7 @@ The `src/` directory is structured as a progressive 7-part engineering journey:
 ```bash
 curl -X POST http://localhost:4100/scrape/hotels \
   -H "Content-Type: application/json" \
-  -d '{"destination":"Paris","checkIn":"2026-06-10","checkOut":"2026-06-15"}'
+  -d '{"destination":"Paris","checkIn":"2026-12-23","checkOut":"2026-12-28"}'
 ```
 
 ### Sample Response (`200 OK`)
