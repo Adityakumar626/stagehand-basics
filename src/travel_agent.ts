@@ -35,8 +35,8 @@ export async function searchHotels(
     try {
       const [page] = await browser.context.pages();
       // Using a public demo booking site; swap for your target travel site as needed
-      await page.goto("https://www.skyscanner.co.in/hotels");
-      await page.waitForTimeout(5000);
+      await page.goto("https://www.agoda.com/");
+      await page.waitForTimeout(3000);
 
       // sign-in popups handling
       const signInModal = await stagehand.observe(
@@ -54,8 +54,10 @@ export async function searchHotels(
 
       // 2. Fill destination and trigger search
       await stagehand.act(`Type "${destination}" into the destination search input`);
+      await stagehand.act(`Select the typed destination in the dropdown options`);
       await stagehand.act(`Select check-in date ${checkIn} if date picker is open`);
       await stagehand.act(`Select check-out date ${checkOut} if date picker is open`);
+      await stagehand.act(`Select guest as 2 adults`);
       await stagehand.act(`Click the search button`);
 
       console.log("URL before extract:", await page.url())
